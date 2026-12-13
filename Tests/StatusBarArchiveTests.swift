@@ -169,6 +169,41 @@ enum StatusBarArchiveTests {
         secBadge.secondaryCarrierBadgeOn = true
         secBadge.secondaryCarrierBadge = "H"
         precondition(!secBadge.restoresLastHiddenIcon(from: prevHidden))
+
+        // Empty carrier name with toggle enabled hides the carrier name and counts as an override.
+        var hidePrimaryCarrier = StatusBarConfig()
+        hidePrimaryCarrier.carrierOn = true
+        hidePrimaryCarrier.carrier = ""
+        precondition(hidePrimaryCarrier.hasCarrierName)
+        precondition(hidePrimaryCarrier.hasAnyArchiveOverride)
+        precondition(!hidePrimaryCarrier.restoresLastHiddenIcon(from: prevHidden))
+        let hidePrimaryData = StatusBarArchive.data(from: hidePrimaryCarrier)!
+        let hidePrimaryPlist = try PropertyListSerialization.propertyList(from: hidePrimaryData, format: nil) as! [String: Any]
+        let hidePrimaryObjs = (hidePrimaryPlist["$objects"] as! [Any]).compactMap { $0 as? [String: Any] }
+        precondition(hidePrimaryObjs.contains { $0["cellularEntry"] != nil })
+        precondition(!hidePrimaryObjs.contains { $0["secondaryCellularEntry"] != nil })
+        precondition(StatusBarArchive.carrierNames(from: hidePrimaryData)?.primary == nil)
+
+        var hideSecondaryCarrier = StatusBarConfig()
+        hideSecondaryCarrier.secondaryCarrierOn = true
+        hideSecondaryCarrier.secondaryCarrier = ""
+        precondition(hideSecondaryCarrier.hasCarrierName)
+        precondition(hideSecondaryCarrier.hasAnyArchiveOverride)
+        let hideSecondaryData = StatusBarArchive.data(from: hideSecondaryCarrier)!
+        let hideSecondaryPlist = try PropertyListSerialization.propertyList(from: hideSecondaryData, format: nil) as! [String: Any]
+        let hideSecondaryObjs = (hideSecondaryPlist["$objects"] as! [Any]).compactMap { $0 as? [String: Any] }
+        precondition(!hideSecondaryObjs.contains { $0["cellularEntry"] != nil })
+        precondition(hideSecondaryObjs.contains { $0["secondaryCellularEntry"] != nil })
+        precondition(StatusBarArchive.carrierNames(from: hideSecondaryData)?.secondary == nil)
+
+        var hideCarrierKeepBadge = StatusBarConfig()
+        hideCarrierKeepBadge.carrierOn = true
+        hideCarrierKeepBadge.carrier = ""
+        hideCarrierKeepBadge.carrierBadgeOn = true
+        hideCarrierKeepBadge.carrierBadge = "C"
+        let keepBadgeData = StatusBarArchive.data(from: hideCarrierKeepBadge)!
+        precondition(StatusBarArchive.carrierNames(from: keepBadgeData)?.primary == nil)
+        precondition(StatusBarArchive.cellularBadges(from: keepBadgeData)?.primary == "C")
     }
 
     private static func check(_ data: Data, primary: String?, secondary: String?) {

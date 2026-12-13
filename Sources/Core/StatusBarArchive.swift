@@ -233,14 +233,14 @@ enum StatusBarArchive {
             return add(.dict(pairs))
         }
 
-        let hasPrimaryCellular = (config.carrierOn && !config.carrier.isEmpty) || config.gsmOn || config.carrierBadgeOn
+        let hasPrimaryCellular = config.carrierOn || config.gsmOn || config.carrierBadgeOn
         if hasPrimaryCellular {
             let name = config.carrierOn ? config.carrier : nil
             let badge = config.carrierBadgeOn ? config.carrierBadge : nil
             let bars = config.gsmOn ? config.gsmBars : nil
             dataPairs.append(("cellularEntry", .uid(addCellular(name, badge: badge, bars: bars, type: config.cellularType))))
         }
-        if (config.secondaryCarrierOn && !config.secondaryCarrier.isEmpty) || config.secondaryGsmOn || config.secondaryCarrierBadgeOn {
+        if config.secondaryCarrierOn || config.secondaryGsmOn || config.secondaryCarrierBadgeOn {
             let name = config.secondaryCarrierOn ? config.secondaryCarrier : nil
             let badge = config.secondaryCarrierBadgeOn ? config.secondaryCarrierBadge : nil
             let bars = config.secondaryGsmOn ? config.secondaryGsmBars : nil

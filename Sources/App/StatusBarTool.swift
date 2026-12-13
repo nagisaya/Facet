@@ -14,7 +14,7 @@ struct StatusBarTool: View {
             Section {
                 Toggle(L("Carrier name"), isOn: $model.config.carrierOn)
                 if model.config.carrierOn {
-                    TextField(L("Carrier text"), text: $model.config.carrier)
+                    TextField(L("Carrier text (empty to hide)"), text: $model.config.carrier)
                         .textInputAutocapitalization(.never)
                 }
                 Toggle(L("Cellular label"), isOn: $model.config.carrierBadgeOn)
@@ -24,7 +24,7 @@ struct StatusBarTool: View {
                 }
                 Toggle(L("Second SIM name"), isOn: $model.config.secondaryCarrierOn)
                 if model.config.secondaryCarrierOn {
-                    TextField(L("Carrier text"), text: $model.config.secondaryCarrier)
+                    TextField(L("Carrier text (empty to hide)"), text: $model.config.secondaryCarrier)
                         .textInputAutocapitalization(.never)
                 }
                 Toggle(L("Second SIM label"), isOn: $model.config.secondaryCarrierBadgeOn)
@@ -56,9 +56,9 @@ struct StatusBarTool: View {
                 Text(L("Carrier"))
             } footer: {
                 if model.usesArchive {
-                    Text(L("Override the cellular name and SIM label shown in the status bar. Leave the label empty to hide it. On iOS 27+, enabling an override for a SIM replaces its entire cellular entry."))
+                    Text(L("Override the cellular name and SIM label shown in the status bar. Leave either field empty to hide it. On iOS 27+, enabling an override for a SIM replaces its entire cellular entry."))
                 } else {
-                    Text(L("Override the cellular name and SIM label shown in the status bar. Leave the label empty to hide it. The second SIM only appears on a dual-SIM device."))
+                    Text(L("Override the cellular name and SIM label shown in the status bar. Leave either field empty to hide it. The second SIM only appears on a dual-SIM device."))
                 }
             }
 

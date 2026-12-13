@@ -95,7 +95,7 @@ struct StatusBarConfig: Equatable, Codable {
     }
 
     var hasCarrierName: Bool {
-        (carrierOn && !carrier.isEmpty) || (secondaryCarrierOn && !secondaryCarrier.isEmpty)
+        carrierOn || secondaryCarrierOn
     }
 
     var hasAnyArchiveOverride: Bool {
@@ -345,7 +345,7 @@ final class StatusBarModel: ObservableObject {
 
     // Saved preferences can outlive the archive or come from a previous encoder.
     var canApply: Bool {
-        config != applied || (usesArchive && config.hasCarrierName)
+        config != applied || (usesArchive && (config.hasCarrierName || config.carrierBadgeOn || config.secondaryCarrierBadgeOn))
     }
 
     init() {
