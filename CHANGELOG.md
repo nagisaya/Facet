@@ -2,6 +2,19 @@
 
 English | [简体中文](CHANGELOG_ZH-CN.md)
 
+## [0.2.2] - 2026-12-14
+
+### Fixed
+
+- Since 0.2.0, System Tweaks (and other modules) failed with "Could not obtain access: NSPOSIXErrorDomain 1" — the in-place backup folder is hidden, and FileProvider refuses to grant hidden items; the grant now falls back to the `Library` token, which covers it.
+
+## [0.2.1] - 2026-12-14
+
+### Fixed
+
+- Severe lag / second-generation freeze in the AI Home Organizer — streaming updates are throttled to ~10fps, the plan preview layout is computed once and cached, the message list is lazy, and the miniature page cards skip redraw when unchanged.
+- Connecting to a self-hosted / plain-HTTP (`http://…`) AI endpoint was blocked by App Transport Security — added an ATS exception to allow non-HTTPS endpoints.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
